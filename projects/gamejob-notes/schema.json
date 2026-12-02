@@ -1,0 +1,18 @@
+{
+  "type": "object",
+  "properties": {
+    "company": {"type": "string", "description": "채용 회사. 없으면 판단불가"},
+    "job_title": {"type": "string", "description": "공고에 적힌 모집 직무"},
+    "experience_type": {"type": "string", "enum": ["신입", "경력", "신입·경력", "경력무관", "판단불가"]},
+    "experience_detail": {"type": "string", "description": "경력 조건을 원문 표현으로 기록. 없으면 판단불가"},
+    "employment_type": {"type": "string", "description": "고용 형태. 없으면 판단불가"},
+    "work_location": {"type": "string", "description": "근무 지역. 없으면 판단불가"},
+    "deadline": {"type": "string", "description": "마감 조건 원문. 없으면 판단불가. 날짜를 추정하지 않음"},
+    "required_skills": {"type": "array", "items": {"type": "string"}, "description": "명시된 필수 지원자격만 최대 5개. 없으면 빈 목록"},
+    "preferred_skills": {"type": "array", "items": {"type": "string"}, "description": "우대 조건만 최대 4개. 없으면 빈 목록"},
+    "uncertainties": {"type": "array", "items": {"type": "string"}, "description": "누락 또는 상충하는 정보. 없으면 빈 목록"},
+    "evidence": {"type": "array", "items": {"type": "string"}, "description": "경력, 마감, 필수 조건의 짧은 원문 인용 최대 3개"}
+  },
+  "required": ["company", "job_title", "experience_type", "experience_detail", "employment_type", "work_location", "deadline", "required_skills", "preferred_skills", "uncertainties", "evidence"],
+  "additionalProperties": false
+}

@@ -1,0 +1,30 @@
+const raw=$input.all().map(i=>i.json);
+const groups=$('분야별 기사 묶기').all().map(i=>i.json);
+if(raw.length!==groups.length||groups.length!==2)throw new Error('분야별 요약 개수가 달라 발송 중단');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nums=s=>String(s).match(/\d[\d,.]*(?:%|억|만|천|조|년|월|일|명|원|건|개|배)?/g)||[];
+function validateNumbers(text,evidence){const allowed=new Set(nums(evidence));for(const n of nums(text))if(!allowed.has(n))throw new Error('제목에 없는 수치·날짜로 발송 중단: '+n);}
+const sections=groups.map((g,index)=>{
+  let result=raw[index].message?.content??raw[index].choices?.[0]?.message?.content;
+  if(typeof result==='string')result=JSON.parse(result);
+  if(!result||!Array.isArray(result.articles)||!Array.isArray(result.trend)||!Array.isArray(result.interview)||result.articles.length!==g.articles.length)throw new Error('요약 JSON 또는 기사 수 오류');
+  const ids=new Set(),byId=new Map(g.articles.map(a=>[a.id,a]));
+  for(const a of result.articles){if(!byId.has(a.id)||ids.has(a.id)||typeof a.summary!=='string'||typeof a.needsCheck!=='boolean')throw new Error('기사 ID·필수 항목 오류');ids.add(a.id);validateNumbers(a.summary,byId.get(a.id).title);}
+  const evidence=g.articles.map(a=>a.title).join('\n');
+  for(const text of [...result.trend,...result.interview]){if(typeof text!=='string')throw new Error('요약 문자열 오류');validateNumbers(text,evidence);}
+  return {keyword:g.keyword,articles:result.articles.map(a=>({...a,source:byId.get(a.id)})),trend:result.trend,interview:result.interview};
+});
+// 같은 원문은 두 분야에 중복 노출하지 않고, 처음 나온 분야에 한 번만 표시함.
+const seen=new Set();
+for(const section of sections)section.articles=section.articles.filter(a=>{const key=a.source.link;if(seen.has(key))return false;seen.add(key);return true;});
+const count=sections.reduce((sum,s)=>sum+s.articles.length,0);
+const date=s=>new Date(s).toLocaleDateString('ko-KR',{timeZone:'Asia/Seoul',month:'2-digit',day:'2-digit'});
+const summaryRows=sections.map(s=>`<tr><td style="padding:0 0 8px;font-size:13px;line-height:1.8;color:#355071;"><strong style="color:#285491;">${esc(s.keyword)}</strong><br>${esc(s.trend[0]||'제목만으로 공통 흐름을 확인하기 어렵습니다.')}</td></tr>`).join('');
+const sectionRows=sections.map((s,index)=>{
+const articles=s.articles.map((a,i)=>`<tr><td style="width:26px;padding:12px 0 12px 14px;border-bottom:1px solid #edf0f5;vertical-align:top;color:#7a8da6;font-size:11px;font-weight:700;">${String(i+1).padStart(2,'0')}</td><td style="padding:10px 12px;border-bottom:1px solid #edf0f5;"><p style="margin:0 0 4px;font-size:14px;line-height:1.55;font-weight:700;color:#213853;">${esc(a.source.title)}</p><p style="margin:0;font-size:12px;line-height:1.75;color:#52627a;">${esc(a.summary)}</p><p style="margin:5px 0 0;color:#8390a2;font-size:10px;line-height:1.5;">${esc(date(a.source.publishedAt))}${a.needsCheck?' &nbsp;·&nbsp; <span style="color:#9b7234;">기사에서 확인 필요</span>':''}</p></td><td style="width:44px;padding:12px 12px 12px 0;border-bottom:1px solid #edf0f5;vertical-align:top;"><a href="${esc(a.source.link)}" style="display:inline-block;background:#edf3ff;border-radius:5px;padding:7px 8px;color:#2b61b1;font-size:11px;line-height:1.3;text-decoration:none;white-space:nowrap;">원문 &rarr;</a></td></tr>`).join('');
+return `<tr><td style="padding:${index?18:4}px 0 10px;"><h2 style="margin:0;color:#213853;font-size:16px;">${esc(s.keyword)} <span style="font-size:11px;color:#8291a5;font-weight:400;">${s.articles.length}건</span></h2></td></tr><tr><td style="border:1px solid #e1e7f0;border-radius:10px;background:#ffffff;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${articles||'<tr><td style="padding:14px;color:#758399;font-size:12px;">다른 분야와 원문이 중복되어 생략했습니다.</td></tr>'}</table></td></tr>`;
+}).join('');
+const questions=sections.map(s=>`<li style="margin:0 0 8px;line-height:1.8;"><strong>${esc(s.keyword)}</strong><br>${esc(s.interview[0]||'원문에서 구체적인 내용을 확인해 주세요.')}</li>`).join('');
+const subject=`[주간 브리핑] 국내 게임 업계 — 신작·채용 ${count}건`;
+const html=`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#f3f6fa;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f6fa;"><tr><td align="center" style="padding:22px 12px;"><table role="presentation" width="700" cellpadding="0" cellspacing="0" style="width:100%;max-width:700px;"><tr><td style="padding:26px;background:#172b46;border-radius:12px;"><p style="margin:0 0 10px;color:#a7c4ef;font-size:10px;font-weight:700;letter-spacing:1.8px;">GAME INDUSTRY / WEEKLY BRIEF</p><h1 style="margin:0 0 10px;color:white;font-size:24px;line-height:1.5;">이번 주 게임업계 브리핑</h1><p style="margin:0;color:#c9d6e8;font-size:12px;line-height:1.7;">신작·업계 동향 + 채용·고용 &nbsp;·&nbsp; 최근 7일 &nbsp;·&nbsp; ${count}건</p></td></tr><tr><td style="padding:16px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="padding:18px 20px;background:#eaf1fc;border-left:4px solid #4278d4;border-radius:0 8px 8px 0;"><h2 style="margin:0 0 12px;color:#244e90;font-size:16px;">핵심 흐름</h2><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${summaryRows}</table></td></tr></table></td></tr>${sectionRows}<tr><td style="padding:18px 0 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="padding:18px 20px;background:#eaf5f2;border:1px solid #d2e7df;border-radius:10px;"><h2 style="margin:0 0 12px;color:#255e4e;font-size:16px;">면접에서 확인할 질문</h2><ul style="margin:0;padding-left:18px;color:#365e53;font-size:12px;">${questions}</ul></td></tr></table></td></tr><tr><td style="padding:18px 6px;color:#7c899c;font-size:10px;line-height:1.9;">RSS 제목 기반 요약이며 기사 본문은 읽지 않았습니다. 수치·일정을 면접에서 인용하기 전 원문을 확인해 주세요.<br>링크·게시일은 RSS 원본에서 가져왔으며, 같은 원문은 한 번만 표시합니다.</td></tr></table></td></tr></table></body></html>`;
+return [{json:{subject,html,articleCount:count,topics:sections.map(s=>s.keyword),qualityCheck:'두 분야 요약·기사 ID·수치·중복 원문 검증 통과'}}];

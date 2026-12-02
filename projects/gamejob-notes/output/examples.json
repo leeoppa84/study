@@ -1,0 +1,138 @@
+[
+  {
+    "input": "01_목록형.txt",
+    "result": {
+      "company": "새벽게임",
+      "job_title": "RPG 퀘스트 기획자",
+      "experience_type": "경력",
+      "experience_detail": "3년 이상",
+      "employment_type": "정규직",
+      "work_location": "서울 강남구",
+      "deadline": "채용시 마감",
+      "required_skills": [
+        "퀘스트 흐름과 보상 설계 경험",
+        "기획 의도를 문서로 정리하는 능력"
+      ],
+      "preferred_skills": [
+        "Unreal Engine 사용 경험",
+        "생성형 AI를 이용한 자료 조사 경험"
+      ],
+      "uncertainties": [],
+      "evidence": [
+        "경력: 3년 이상",
+        "채용시 마감",
+        "퀘스트 흐름과 보상 설계 경험"
+      ]
+    },
+    "warnings": [],
+    "usage": {
+      "prompt_tokens": 1530,
+      "completion_tokens": 202,
+      "total_tokens": 1732,
+      "prompt_tokens_details": {
+        "cached_tokens": 1354,
+        "cache_write_tokens": 138,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "input_tokens": 1530,
+      "output_tokens": 202,
+      "cached_prompt_tokens": 1354,
+      "cache_write_tokens": 138
+    }
+  },
+  {
+    "input": "02_문장형.txt",
+    "result": {
+      "company": "파도스튜디오",
+      "job_title": "시스템 기획자",
+      "experience_type": "신입",
+      "experience_detail": "신입",
+      "employment_type": "정규직",
+      "work_location": "경기도 성남시",
+      "deadline": "채용시 마감",
+      "required_skills": [
+        "MMORPG 구조 이해",
+        "기획서 명확하게 작성"
+      ],
+      "preferred_skills": [
+        "게임 콘텐츠 분석 경험"
+      ],
+      "uncertainties": [],
+      "evidence": [
+        "신입 시스템 기획자를 찾습니다",
+        "MMORPG 구조를 이해하고",
+        "채용시 마감합니다"
+      ]
+    },
+    "warnings": [],
+    "usage": {
+      "prompt_tokens": 1500,
+      "completion_tokens": 123,
+      "total_tokens": 1623,
+      "prompt_tokens_details": {
+        "cached_tokens": 1354,
+        "cache_write_tokens": 114,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "input_tokens": 1500,
+      "output_tokens": 123,
+      "cached_prompt_tokens": 1354,
+      "cache_write_tokens": 114
+    }
+  },
+  {
+    "input": "03_정보부족형.txt",
+    "result": {
+      "company": "별빛게임즈",
+      "job_title": "레벨 기획자",
+      "experience_type": "판단불가",
+      "experience_detail": "판단불가",
+      "employment_type": "판단불가",
+      "work_location": "판단불가",
+      "deadline": "판단불가",
+      "required_skills": [],
+      "preferred_skills": [
+        "Unreal Engine 블루프린트 경험"
+      ],
+      "uncertainties": [
+        "경력 조건, 마감일, 고용 형태, 근무 지역, 필수 지원자격이 없음"
+      ],
+      "evidence": [
+        "우대: Unreal Engine 블루프린트 경험"
+      ]
+    },
+    "warnings": [],
+    "usage": {
+      "prompt_tokens": 1487,
+      "completion_tokens": 130,
+      "total_tokens": 1617,
+      "prompt_tokens_details": {
+        "cached_tokens": 1354,
+        "cache_write_tokens": 104,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "input_tokens": 1487,
+      "output_tokens": 130,
+      "cached_prompt_tokens": 1354,
+      "cache_write_tokens": 104
+    }
+  }
+]
