@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>게임 기획 모의 면접 | 리허설</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#1c332e;font:16px/1.65 "Segoe UI","Malgun Gothic",sans-serif;word-break:keep-all;letter-spacing:-.025em;height:100dvh;display:flex;flex-direction:column}
+header{background:#fff;border-bottom:1px solid #dee4dd}
+nav,main,footer{width:min(840px,92%);margin:auto}
+nav,.label,button,.bar{display:flex;align-items:center;gap:10px}
+nav{height:72px;font-size:20px;font-weight:800}
+nav span{font-size:14px;font-weight:500;color:#52665f;border-left:1px solid #dce2dc;padding-left:14px;margin-left:4px}
+nav small{margin-left:auto;font:600 12px system-ui;color:#326f5c;background:#ebf6ed;padding:5px 12px;border-radius:40px}
+main{flex:1;min-height:0;overflow:auto;padding:26px 4px;scrollbar-width:thin}
+.label{font-size:14px;font-weight:700;margin:0 0 9px}
+.avatar{display:grid;place-items:center;border-radius:12px;background:#176552;color:white;width:34px;height:34px}
+article{padding:19px 23px;border:1px solid #dce5de;background:white;border-radius:4px 22px 22px;max-width:92%;width:fit-content;box-shadow:0 3px 7px #14322805;margin:0 0 22px 44px;white-space:pre-wrap;overflow-wrap:anywhere}
+h2{font-size:18px;line-height:1.55;margin:7px 0 0;letter-spacing:-.04em}
+b{display:block;color:#176552;font-size:14px}
+.me{margin-left:auto;margin-right:0;background:#145e4c;border:0;color:white;border-radius:22px 4px 22px 22px}
+p{margin:2px 0 14px}
+p:last-child{margin:0}
+.feedback b:nth-of-type(2){color:#a14f1c}
+.feedback b:nth-of-type(3){border-top:1px solid #e6eae5;padding-top:12px}
+#wait{display:flex;align-items:center;gap:10px;font-size:15px;color:#176552}
+#wait:before{content:"";width:16px;height:16px;border-radius:50%;border:3px solid #d6eae2;border-top-color:#176552;animation:spin .75s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+footer{padding:0 3px 14px}
+form{background:white;border:1px solid #ccd9d1;border-radius:22px;padding:16px 18px 12px;box-shadow:0 5px 22px #203f3310}
+form:focus-within{border-color:#267961;box-shadow:0 0 0 3px #17655212}
+textarea{font:inherit;color:inherit;resize:none;background:none;outline:0;border:0;width:100%;display:block}
+.bar{justify-content:space-between;margin-top:8px;color:#60736b;font-size:13px}
+button{background:#145e4c;color:white;border:0;border-radius:13px;padding:10px 19px;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}
+button:hover{background:#104b40}
+button:disabled,textarea:disabled{opacity:.55;cursor:wait}
+#notice{color:#a63621;margin:0 4px 6px;font-size:14px;font-weight:bold}
+#notice:empty{display:none}
+.note{text-align:center;font-size:12px;color:#53675e;margin-top:10px}
+@media(max-width:580px){nav{height:58px;font-size:17px}nav small{display:none}nav span{font-size:13px}article{margin-left:0;max-width:98%;padding:14px 16px}.me{margin-left:auto}h2{font-size:16px}main{padding-top:16px}form{padding:10px 12px}.bar span{font-size:12px}body{font-size:15px}.note{font-size:11px}footer{padding-bottom:7px}}
+</style>
+<header><nav>
+<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#145e4c"/><path d="M8 13h20v12h-9l-5 4v-4H8Z" fill="#fff"/><path d="M11 19h6m-3-3v6" stroke="#145e4c" stroke-width="2"/><circle cx="22" cy="20" r="1.5" fill="#145e4c"/><circle cx="25" cy="17" r="1.5" fill="#145e4c"/><path d="M18 4l1.5 3L23 8l-3.5 1L18 12l-1.5-3L13 8l3.5-1Z" fill="#ffbb60"/></svg>
+리허설<span>게임 기획 모의 면접</span><small>GPT-6 Luna</small></nav></header>
+<main role="log" aria-label="면접 대화" aria-live="polite"></main>
+<footer>
+<div id="notice" role="alert"></div>
+<form>
+<textarea rows="2" maxlength="1500" aria-label="면접 답변" aria-describedby="notice" placeholder="답변을 입력하세요"></textarea>
+<div class="bar"><span>Enter 전송 · Shift + Enter 줄바꿈</span><button type="submit">전송 <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V2M2 8l6-6 6 6" stroke="currentColor" stroke-width="2" fill="none"/></svg></button></div>
+</form>
+<div class="note">AI 피드백은 틀릴 수 있습니다. 중요한 내용은 직접 확인하세요.</div>
+</footer>
+<script>
+const chat=document.querySelector('main'), form=document.querySelector('form');
+const input=form.querySelector('textarea'), button=form.querySelector('button');
+const notice=document.querySelector('#notice');
+let question='게임을 플레이하는 사람이 불편을 겪는 지점을 발견하고, 기획을 바꿔 해결한 경험을 말씀해 주세요.';
+let round=1;
+function add(parent,tag,text='',css=''){
+  const el=document.createElement(tag);
+  el.className=css;
+  el.textContent=text;
+  parent.append(el);
+  return el;
+}
+function interviewer(){
+  const label=add(chat,'div','','label');
+  add(label,'span','AI','avatar');
+  add(label,'span','면접관');
+}
+function ask(){
+  const item=add(chat,'article','','question');
+  add(item,'b','질문 '+String(round).padStart(2,'0'));
+  add(item,'h2',question);
+}
+interviewer();
+ask();
+input.oninput=()=>{notice.textContent='';input.removeAttribute('aria-invalid')};
+input.onkeydown=e=>{
+  if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){
+    e.preventDefault();
+    if(!button.disabled) form.requestSubmit();
+  }
+};
+form.onsubmit=async e=>{
+  e.preventDefault();
+  if(button.disabled) return;
+  const answer=input.value.trim();
+  if(!answer){
+    notice.textContent='답변을 입력해 주세요.';
+    input.setAttribute('aria-invalid','true');
+    input.focus();
+    return;
+  }
+  notice.textContent='';
+  input.disabled=button.disabled=true;
+  input.value='';
+  const message=add(chat,'article',answer,'me');
+  const wait=add(chat,'article','피드백 작성 중...');
+  wait.id='wait';
+  chat.scrollTop=chat.scrollHeight;
+  try{
+    const response=await fetch('/interview',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({question,answer}),signal:AbortSignal.timeout(55000)});
+    if(!response.ok) throw new Error();
+    const result=await response.json();
+    interviewer();
+    const card=add(chat,'article','','feedback');
+    for(const [key,title] of [['strength','좋은 점'],['improve','고칠 점'],['rewrite','다시 써 본 답변']]){
+      add(card,'b',title);
+      add(card,'p',result[key]);
+    }
+    question=result.next;
+    round++;
+    ask();
+  }catch{
+    message.remove();
+    input.value=answer;
+    notice.textContent='피드백을 받지 못했습니다. 답변을 남겨 두었으니 잠시 후 다시 전송해 주세요.';
+  }finally{
+    wait.remove();
+    button.disabled=input.disabled=false;
+    input.focus();
+    chat.scrollTop=chat.scrollHeight;
+  }
+};
+</script>
+</html>

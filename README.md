@@ -9,8 +9,9 @@ AI 강의 study 자료
 |---|---|
 | [국내 게임 업계 브리핑](./projects/game-industry-briefing/) | 신작·채용 RSS를 요약해 HTML 메일 한 통으로 보내는 n8n 워크플로 |
 | [공고 노트](./projects/gamejob-notes/) | 게임잡 공고에서 지원 조건을 뽑아 엑셀에 복사하는 Python 웹앱 |
+| [리허설 · 게임 기획 모의 면접](./projects/game-design-interview/) | 게임 기획 면접 답변을 다듬고 후속 질문을 받는 Python 웹앱 |
 
-[두 프로젝트의 설계와 작업 범위](./projects/README.md)
+[프로젝트별 설계와 작업 범위](./projects/README.md)
 
 ## 기존 학습 자료
 
